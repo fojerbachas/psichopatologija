@@ -301,3 +301,64 @@ P("Suporuok požymį su priepuolio rūšimi.", [["Cianotiškas veidas", "Epileps
 S("Kaip po epilepsinio priepuolio grįžta sąmonė?", "Laipsniškai", ["Staiga", "Tik po paros", "Ji nebuvo sutrikusi"], "Eina per komą, soporą ir somnolenciją; po isterinio priepuolio sąmonė prašviesėja staiga.", 146),
 T("Priepuolio metu komos būsenoje buvęs ligonis gali prisiminti aurą.", true, "Patį priepuolį ligonis pamiršta, bet apie aurą papasakoti gali.", 143),
 ]});
+
+/* Papildomi klausimai. Dedami į skyriaus sąrašo galą, kad nesikeistų ankstesnių numeriai. */
+const PRIDETI = (id, ...kl) => SKYRIAI.find(s => s.id === id).kl.push(...kl);
+PRIDETI("tyrimas",
+  S("Kam atliekama reoencefalografija?", "Kraujagyslių sienelių tonusui nustatyti", ["Epilepsijos židiniui nustatyti", "Smegenų skysčio baltymams tirti", "Atminties kreivei nubrėžti"], "Ji ypač vertinga ankstyvose aterosklerozės ar reumatinio vaskulito stadijose.", 17),
+  T("Padidėjęs smegenų skysčio spaudimas gali rodyti smegenų pakitimus.", true, "Taip gali būti, pavyzdžiui, po encefalito ar galvos smegenų traumos.", 17));
+PRIDETI("anamneze",
+  S("Nuo ko pradedama diagnozės ir diferencinės diagnostikos dalis?", "Nuo simptomų ir sindromo", ["Nuo gydymo plano", "Nuo ligos prognozės", "Nuo šeimos anamnezės"], "Toliau apibūdinama ligos eiga ir pagrindžiama diagnozė.", 23),
+  M("Kas nurodoma apibūdinant ligos eigą?", ["Paveldimumas", "Pirmieji ligos požymiai", "Tolesnė jos eiga"], ["Gydytojo požiūris į pacientą", "Paciento ateities planai"], "Taip pat apibūdinama asmenybė iki ligos (premorbidas).", 23));
+PRIDETI("suvokimas",
+  S("Bijantis vaiduoklių žmogus, naktį eidamas pro kapines, krūmo šešėlį palaiko iškilusia figūra. Kokia tai iliuzija?", "Afektogeninė", ["Fizikinė", "Fiziologinė", "Verbalinė"], "Ją lemia emocinė įtampa ar baimė.", 28),
+  S("Ligoniui visi daiktai atrodo esantys labai toli. Kaip tai vadinama?", "Poropsija", ["Dismegalopsija", "Pareidolija", "Hipopatija"], "Dismegalopsijos metu daiktai atrodo persisukę apie savo ašį.", 34),
+  S("Kuo psichosensorinės sintezės sutrikimai skiriasi nuo iliuzijų?", "Atpažįstamas tikras daiktas, tik pakitusių proporcijų", ["Matomas daiktas, kurio visai nėra", "Vienas daiktas palaikomas visai kitu", "Vaizdas matomas tik savo galvoje"], "Tokie sutrikimai rodo organinę ligą, epilepsiją, rečiau – šizofreniją.", 35));
+PRIDETI("paranoja",
+  S("Kas prisideda trečiajame sisteminės parafrenijos etape?", "Didybės kliedesys", ["Pirminis įtarumas", "Santykio kliedesys", "Asmenybės defektas"], "Atsiradus didybės kliedesiui, prislėgta nuotaika dažnai pagerėja.", 57),
+  T("Patologiškas fantazavimas dažniausiai pasitaiko pradinėje šizofrenijos stadijoje.", true, "Po kelių metų jis gali virsti kliedesiais.", 59));
+PRIDETI("atmintis",
+  M("Kas sudaro Korsakovo sindromą?", ["Fiksacinė amnezija", "Dezorientacija laike ir vietoje", "Paramnezijos"], ["Persekiojimo kliedesys", "Regos haliucinacijos"], "Atminties spragas ligonis užpildo konfabuliacijomis ir pseudoreminiscencijomis.", 65));
+PRIDETI("depresija",
+  T("Endogeninę depresiją gali išprovokuoti psichinė trauma.", true, "Tuomet depresijos gilumas neatitinka palyginti nesunkaus išgyvenimo.", 80));
+PRIDETI("valia",
+  T("Valingas veiksmas visada yra sąmoningas.", true, "Jo pradžia – tikslo įsisąmoninimas. Nevalingi veiksmai yra instinktyvūs.", 91),
+  S("Kuris stuporas dažnesnis, kai yra kaktinės smegenų dalies navikas?", "Apatinis", ["Isterinis", "Depresinis", "Haliucinacinis"], "Jam būdingi ne tik užslopinti judesiai, bet ir visiškas abejingumas.", 96),
+  S("Kokie judesiai būdingi katatoniniam sujaudinimui?", "Beprasmiški ir netikslingi", ["Tikslingi, bet neužbaigiami", "Nukreipti bėgti nuo pavojaus", "Sulėtėję ir silpni"], "Neužbaigta, bet tikslinga veikla būdinga manijai, bėgimas nuo pavojaus – psichogeniniam sujaudinimui.", 96));
+PRIDETI("neuroziniai",
+  S("Kuris judėjimo sutrikimas gali būti isterinio sindromo požymis?", "Astazija-abazija", ["Vaškinis lankstumas", "Chorėjinės hiperkinezės", "Katapleksija"], "Taip pat galimas isterinis paralyžius, aklumas, kurtumas, nebylumas.", 123));
+PRIDETI("silpnaprotyste",
+  P("Suporuok knygoje vartojamą oligofrenijos terminą su laipsniu.", [["Debilumas", "Lengviausias"], ["Imbecilumas", "Vidutinis"], ["Idiotija", "Sunkiausias"]], "Šie terminai istoriniai ir šiandien laikomi žeminančiais; dabar kalbama apie intelekto sutrikimo laipsnius.", 134));
+PRIDETI("traukuliai",
+  S("Kalbėdamas žmogus staiga nutyla, veidas sustingsta, o po akimirkos jis tęsia sakinį. Kas tai?", "Absansas", ["Retropulsinis priepuolis", "Džeksono priepuolis", "Katapleksija"], "Tai mažojo epilepsinio priepuolio forma – labai trumpas išsijungimas iš aplinkos.", 144),
+  T("Katapleksijos priepuolio metu ligonis netenka sąmonės.", false, "Sąmonė nesutrinka, tik staiga atsipalaiduoja raumenys.", 145));
+
+/* Skirsniai: pavadinimas ir klausimų numeriai skyriuje (nuo 0). */
+const SKIRSNIAI = {
+  ligos: [["Simptomai ir sindromai", 0, 1, 2, 3, 9], ["Nozologinė ir sindromologinė kryptys", 4, 5, 6], ["Ligų priežastys", 7, 8, 10]],
+  tyrimas: [["Pokalbis ir stebėjimas", 0, 1, 2, 3, 4], ["Psichologiniai tyrimo metodai", 5, 6, 7, 8, 9, 10, 11], ["Kiti tyrimo metodai", 12, 13, 14]],
+  anamneze: [["Subjektyvi ir objektyvi anamnezė", 0, 7, 8], ["Psichikos būsena", 1, 2, 3, 4, 5, 9], ["Diagnozė ir diferencinė diagnostika", 6, 10, 11]],
+  suvokimas: [["Pojūčiai ir senestopatijos", 1, 2, 3], ["Iliuzijos", 0, 4, 14], ["Haliucinacijos", 5, 6, 9, 10, 11], ["Pseudohaliucinacijos", 7, 8, 13], ["Psichosensorinė sintezė", 12, 15, 16]],
+  mastymas: [["Mąstymo operacijos", 0, 1, 2], ["Mąstymo tempas ir eiga", 3, 4, 5, 9, 11], ["Mąstymo vientisumas ir logika", 6, 7, 8, 10, 12]],
+  kliedesys: [["Kliedesio požymiai ir apimtis", 0, 10, 12], ["Interpretavimo ir vaizdinis kliedesys", 1, 2, 3, 4, 11], ["Kliedesių grupės", 5, 6, 7, 8, 9]],
+  paranoja: [["Paranojinis sindromas ir sindromų kaita", 0, 1, 2], ["Kandinskio–Klerambo sindromas", 3, 4, 5, 6, 12], ["Kotaro, Kapgro ir Fregolio sindromai", 7, 8, 9], ["Parafreninis sindromas", 10, 11, 15], ["Pervertinimo idėjos ir fantazavimas", 13, 14, 16]],
+  atmintis: [["Atmintis ir kiekybiniai sutrikimai", 0, 2, 3, 9, 11, 12], ["Kokybiniai atminties sutrikimai", 4, 5, 6, 7, 8], ["Korsakovo sindromas", 1, 10, 13]],
+  emocijos: [["Emocijos ir jų sutrikimai", 0, 1, 2, 3, 4, 5, 6, 7, 9], ["Manija", 8, 10, 11, 12]],
+  depresija: [["Endogeninė depresija", 0, 1, 2, 5, 15], ["Egzogeninė depresija ir skirtumai", 3, 4, 16], ["Užmaskuotos depresijos", 6, 7, 8, 9], ["Nerimastinga depresija ir kiti variantai", 10, 11, 12, 13, 14]],
+  valia: [["Valia ir jos sutrikimai", 0, 1, 13], ["Katatonija", 2, 3, 4, 5], ["Katatoninis stuporas", 6, 7, 8], ["Kiti stuporai", 9, 12, 14], ["Katatoninis sujaudinimas", 10, 11, 15]],
+  potraukiai: [["Potraukiai ir jų pakitimai", 0, 6, 7, 8, 9], ["Impulsyvūs potraukiai", 1, 2, 3, 4, 5]],
+  demesys: [["Dėmesio sutrikimai", 0, 1, 2, 3, 4], ["Savimonės sutrikimai", 5, 6, 7, 8, 9, 10]],
+  samone: [["Apkvaitimas, soporas, koma", 0, 1, 2, 3], ["Delyras", 4, 5, 6, 7, 15], ["Amencija ir oneiroidas", 8, 9, 10], ["Prieblandinė būsena", 11, 12, 13, 14]],
+  neuroziniai: [["Asteninis sindromas", 0, 1, 2, 3], ["Įkyrumų sindromas", 4, 5, 6, 7, 8, 9], ["Isterinis ir hipochondrinis sindromai", 10, 11, 12]],
+  psichopatiniai: [["Skirtumai nuo kitų ligų", 0, 3, 7, 8, 9], ["Psichopatijos formos", 1, 2, 4, 5, 6, 10]],
+  organinis: [["Bendrieji bruožai", 0, 3, 6, 8], ["Keturi variantai", 1, 2, 4, 5, 7]],
+  silpnaprotyste: [["Intelektas ir jo tyrimas", 0, 6, 7, 8, 9, 10, 14], ["Įgimta silpnaprotystė", 1, 3, 15], ["Įgyta silpnaprotystė", 2, 4, 5, 11, 12, 13]],
+  traukuliai: [["Didieji epilepsiniai priepuoliai", 0, 1, 2, 3, 11], ["Mažieji ir Džeksono priepuoliai", 4, 5, 12], ["Katapleksija ir narkolepsija", 6, 7, 13], ["Isteriniai traukuliai", 8, 9, 10]],
+};
+const DALYS = [
+  ["Pagrindai", "ligos", "tyrimas", "anamneze"],
+  ["Suvokimas ir mąstymas", "suvokimas", "mastymas", "kliedesys", "paranoja"],
+  ["Atmintis, emocijos, valia", "atmintis", "emocijos", "depresija", "valia", "potraukiai"],
+  ["Dėmesys ir sąmonė", "demesys", "samone"],
+  ["Kiti sindromai", "neuroziniai", "psichopatiniai", "organinis", "silpnaprotyste", "traukuliai"],
+];

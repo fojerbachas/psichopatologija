@@ -9,11 +9,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--bg:#e9ecf1;--card:#f8f9fb;--ink:#1a1f33;--mute:#566079;--line:#cbd1dd;--acc:#3a3a9c;--onacc:#fff;--soft:#dcdff0;--ok:#17694c;--okbg:#d6ebe1;--no:#a3302a;--nobg:#f5dcd8}
-@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#12151f;--card:#1b2030;--ink:#e6e9f2;--mute:#9aa4bd;--line:#333b52;--acc:#a9adf5;--onacc:#14162b;--soft:#272d49;--ok:#7fd3ae;--okbg:#17352b;--no:#f2a199;--nobg:#432422}}
+:root{color-scheme:light;--bg:#e9ecf1;--card:#f8f9fb;--ink:#1a1f33;--mute:#566079;--line:#cbd1dd;--acc:#3a3a9c;--onacc:#fff;--hero:#2f2f86;--soft:#dcdff0;--ok:#17694c;--okbg:#d6ebe1;--no:#a3302a;--nobg:#f5dcd8}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#12151f;--card:#1b2030;--ink:#e6e9f2;--mute:#9aa4bd;--line:#333b52;--acc:#a9adf5;--onacc:#14162b;--hero:#25265f;--soft:#272d49;--ok:#7fd3ae;--okbg:#17352b;--no:#f2a199;--nobg:#432422}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.5 Figtree,system-ui,sans-serif;-webkit-text-size-adjust:100%}
-main{max-width:46rem;margin:0 auto;padding:1.5rem 1rem 4rem}
+main{max-width:46rem;margin:0 auto;padding:0 1rem 6.5rem}
+body{overflow-x:clip}
+.top{padding-top:.6rem}
 h1,h2{font-family:"Bricolage Grotesque",Figtree,system-ui,sans-serif;line-height:1.15;margin:0;text-wrap:balance}
 h1{font-size:clamp(1.9rem,7vw,2.9rem);letter-spacing:-.02em}
 h2{font-size:1.3rem}
@@ -33,11 +35,41 @@ legend{padding:0;font-weight:600;margin-bottom:.4rem}
 .seg input{position:absolute;opacity:0;inset:0}
 .seg label:has(:checked){background:var(--soft);font-weight:600}
 .seg label:has(:focus-visible){outline:3px solid var(--acc);outline-offset:-3px}
-.list{list-style:none;margin:.8rem 0 0;padding:0;border-top:1px solid var(--line)}
-.list button{display:grid;grid-template-columns:3.6rem 1fr auto;gap:.9rem;align-items:center;width:100%;min-height:4.4rem;padding:.5rem .2rem;text-align:left;background:none;border:0;border-bottom:1px solid var(--line)}
-.list button:hover{background:var(--card)}
-.list b{display:block;font-weight:600;line-height:1.3}
+.hero{background:var(--hero);color:#fff;margin:0 calc(50% - 50vw);padding:1.6rem max(1rem,calc(50vw - 22rem)) 1.5rem;position:relative;overflow:hidden}
+.hero>*{position:relative}
+.hero svg.blot{position:absolute;right:max(-2.5rem,calc(50vw - 27rem));top:-1.6rem;width:15rem;height:14rem;color:#4545a8}
+.hero p{max-width:19rem}
+.hero .bar{background:#ffffff33;margin:.7rem 0 .5rem}.hero .bar i{background:#fff}
+.hero .btn{border-color:#fff;color:#fff}.hero .btn.main{background:#fff;color:#2b2b7d}
+.hero .btn:disabled{opacity:.6}
+.did{font:700 2.1rem/1 "Bricolage Grotesque",sans-serif;font-variant-numeric:tabular-nums}
+.part{margin:2rem 0 .7rem}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem;list-style:none;margin:0;padding:0}
+@media(max-width:39.99rem){.grid li:last-child:nth-child(odd){grid-column:1/-1}}
+@media(min-width:40rem){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.kort{display:flex;flex-direction:column;width:100%;height:100%;padding:.8rem;text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:.8rem;transition:border-color .15s}
+.kort:hover{border-color:var(--acc)}
+.kort b{font-weight:600;line-height:1.25;margin:.5rem 0 .4rem;overflow-wrap:break-word}
+.kort .mute{margin-top:auto;font-size:.88rem}
+.kort .bar,.eil .bar{margin:.35rem 0 0}
+.eil{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.2rem .9rem;align-items:center;width:100%;min-height:4.6rem;padding:.8rem .95rem;margin:.6rem 0;text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:.8rem}
+.eil:hover{border-color:var(--acc)}
+.eil b{font-weight:600;line-height:1.3}.eil .bar{grid-column:1/-1}
+.zen{font-weight:600;font-size:.92rem;white-space:nowrap}
+.bar.gerai i{background:var(--ok)}
 .score{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.kel{display:flex;gap:.9rem;align-items:center;margin:.6rem 0 1rem}
+.kel svg.blot{flex:none;width:5.4rem;height:4.8rem}
+.sk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.7rem;margin:1.2rem 0}
+.sk div{border-top:3px solid var(--acc);padding-top:.6rem;font-size:.94rem;line-height:1.3}
+.sk .did{display:block;margin-bottom:.3rem}
+.ist{list-style:none;padding:0;margin:.6rem 0}
+.ist li{display:flex;justify-content:space-between;gap:1rem;padding:.7rem 0;border-bottom:1px solid var(--line)}
+nav{position:fixed;inset:auto 0 0 0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom);z-index:2}
+nav[hidden]{display:none}
+nav a{flex:1;max-width:11rem;min-height:3.7rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.15rem;color:var(--mute);text-decoration:none;font-size:.88rem;font-weight:500}
+nav a svg{width:1.4rem;height:1.4rem;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+nav a[aria-current]{color:var(--acc);font-weight:600}
 svg.blot{width:3.6rem;height:3.2rem;color:var(--acc);display:block}
 .top{display:flex;align-items:center;gap:.8rem;justify-content:space-between}
 .link{background:none;border:0;padding:.6rem 0;color:var(--acc);font-weight:600;text-decoration:underline;text-underline-offset:.2em}
@@ -71,12 +103,16 @@ footer{margin-top:2.5rem;padding-top:1rem;border-top:1px solid var(--line)}
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="rasalas"><feGaussianBlur stdDeviation="2.2"/><feColorMatrix values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 22 -9"/></filter></svg>
 <main id="app"></main>
+<nav aria-label="Pagrindinis meniu" id="nav">
+<a href="#/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h7v14H4zM13 5h7v14h-7z"/></svg>Testai</a>
+<a href="#/rezultatai"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-7M12 20V4M19 20v-11"/></svg>Rezultatai</a>
+<a href="#/klaidos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.5-5.8M4 4v4h4"/></svg><span id="navkl">Klaidos</span></a></nav>
 <noscript>Testams reikia įjungto „JavaScript“.</noscript>
-<script src="klausimai.js"></script>
+<script src="klausimai.js?v=2"></script>
 <script>
 "use strict";
 const app = document.getElementById("app"), RAKTAS = "psichopatologija-v1";
-let db = { best: {}, klaidos: [], rezimas: "iskart" };
+let db = { best: {}, klaidos: [], rezimas: "iskart", zin: null, istorija: [], nebaigtas: null };
 try { db = Object.assign(db, JSON.parse(localStorage.getItem(RAKTAS)) || {}); } catch (e) {}
 const saugoti = () => { try { localStorage.setItem(RAKTAS, JSON.stringify(db)); } catch (e) {} };
 
@@ -96,45 +132,100 @@ function deme(id, lygis) {
   return `<svg class="blot" viewBox="0 0 72 64" aria-hidden="true"><g filter="url(#rasalas)" fill="currentColor" opacity="${(.2 + .8 * lygis).toFixed(2)}"><g>${c}</g><g transform="matrix(-1 0 0 1 72 0)">${c}</g></g></svg>`;
 }
 
-let T_ = null; // vykdomas testas
+SKYRIAI.forEach(s => s.dalys = SKIRSNIAI[s.id].map(([pav, ...nr]) => ({ pav, kl: nr.map(n => s.kl[n]) })));
+const SENI = {"ligos":11,"tyrimas":13,"anamneze":10,"suvokimas":14,"mastymas":13,"kliedesys":13,"paranoja":15,"atmintis":13,"emocijos":13,"depresija":16,"valia":13,"potraukiai":10,"demesys":11,"samone":16,"neuroziniai":12,"psichopatiniai":11,"organinis":9,"silpnaprotyste":15,"traukuliai":12}; // klausimų skaičius pirmoje versijoje
+const SKIRSN = SKYRIAI.flatMap(s => s.dalys);
+/* db.zin: klausimo id -> 1 (paskutinį kartą atsakyta teisingai) arba 0. Senesni rezultatai perkeliami. */
+if (!db.zin) {
+  db.zin = {};
+  SKYRIAI.filter(s => db.best[s.id] != null).forEach(s => s.kl.forEach((k, i) => { if (i < SENI[s.id]) db.zin[k.id] = db.klaidos.includes(k.id) ? 0 : 1; }));
+  db.klaidos.forEach(id => db.zin[id] = 0); saugoti();
+}
+const RIBA = 80;
+function busena(kl) {
+  const n = kl.length, ats = kl.filter(k => k.id in db.zin).length, ger = kl.filter(k => db.zin[k.id]).length, pr = Math.round(ger / n * 100);
+  return { n, ats, ger, pr, gerai: ats === n && pr >= RIBA };
+}
+const juosta = b => `<span class="bar ${b.gerai ? "gerai" : ""}"><i style="width:${b.pr}%"></i></span>`;
+const klaiduKl = () => VISI.filter(k => db.klaidos.includes(k.id));
+
+let T_ = null, testi = true; // vykdomas testas; ar tęsti nebaigtą (tik įkėlus puslapį arba paspaudus „Tęsti“)
 const eiti = h => { if (location.hash === h) marsrutas(); else location.hash = h; };
 function marsrutas() {
-  const [, kas, id] = location.hash.split("/");
+  const [, kas, id, nr] = location.hash.split("/"), s = SKYRIAI.find(s => s.id === id), t = testi; testi = false; T_ = null;
+  document.getElementById("nav").hidden = kas === "testas";
+  document.querySelectorAll("nav a").forEach((a, i) => { const y = i === (kas === "rezultatai" ? 1 : kas === "klaidos" ? 2 : 0); y ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"); });
+  document.getElementById("navkl").textContent = "Klaidos" + (klaiduKl().length ? ` (${klaiduKl().length})` : "");
   if (kas === "testas") {
-    const s = SKYRIAI.find(s => s.id === id);
-    if (s) return pradeti(s.pav, s.kl, s.id);
-    if (id === "misrus") return pradeti("Mišrus testas", mais(VISI).slice(0, 25));
-    if (id === "klaidos") { const k = VISI.filter(k => db.klaidos.includes(k.id)); if (k.length) return pradeti("Klaidų kartojimas", mais(k).slice(0, 25)); }
+    if (t && db.nebaigtas && db.nebaigtas.kelias === location.hash && atkurti()) return;
+    if (s && nr != null && s.dalys[nr]) return pradeti(s.dalys[nr].pav, s.dalys[nr].kl, "#/skyrius/" + id);
+    if (s) return pradeti(s.pav, s.kl, "#/skyrius/" + id);
+    if (id === "misrus") return pradeti("Mišrus testas", mais(VISI).slice(0, 25), "#/");
+    if (id === "klaidos" && klaiduKl().length) return pradeti("Klaidų kartojimas", mais(klaiduKl()).slice(0, 25), "#/klaidos");
+    document.getElementById("nav").hidden = false;
   }
-  pradzia();
+  if (kas === "skyrius" && s) skyrius(s); else if (kas === "rezultatai") rezultatai(); else if (kas === "klaidos") klaidos(); else pradzia();
+  app.querySelectorAll("[data-go]").forEach(b => b.onclick = () => { testi = b.hasAttribute("data-testi"); eiti(b.dataset.go); });
+  scrollTo(0, 0);
 }
 window.addEventListener("hashchange", marsrutas);
 
+const tesk = () => { const n = db.nebaigtas; return n ? `<button class="btn" data-testi data-go="${esc(n.kelias)}">Tęsti: ${esc(n.pav)}, ${n.i + 1} iš ${n.kl.length}</button>` : ""; };
 function pradzia() {
-  T_ = null;
-  const kl = VISI.filter(k => db.klaidos.includes(k.id)).length, yra = Object.keys(db.best).length;
-  app.innerHTML = `<h1>Psichopatologijos testai</h1>
-  <p>${kiek(VISI.length, "klausimas", "klausimai", "klausimų")} pagal A. Dembinsko ir I. Eglyčio knygą „Bendroji psichopatologija“ (1985).</p>
-  <div class="row"><button class="btn main" data-go="misrus">Mišrus testas, 25 klausimai</button>
-  <button class="btn" data-go="klaidos" ${kl ? "" : "disabled"}>${kl ? `Kartoti klaidas (${kl})` : "Klaidų dar nėra"}</button></div>
+  const b = busena(VISI);
+  app.innerHTML = `<header class="hero">${deme("rasalas-7", 1)}<h1>Psichopatologijos testai</h1>
+  <p>Pagal A. Dembinsko ir I. Eglyčio „Bendrąją psichopatologiją“</p>
+  <div class="bar"><i style="width:${b.pr}%"></i></div><p>Moki ${b.ger} iš ${kiek(b.n, "klausimo", "klausimų", "klausimų")}</p>
+  <div class="row"><button class="btn main" data-go="#/testas/misrus">Mišrus testas</button>${tesk()}</div></header>
+  ${DALYS.map(([pav, ...ids]) => `<h2 class="part">${pav}</h2><ul class="grid">${ids.map(id => { const s = SKYRIAI.find(s => s.id === id), b = busena(s.kl);
+    return `<li><button class="kort" data-go="#/skyrius/${id}">${deme(id, b.pr / 100)}<b>${s.pav}</b><span class="mute">${b.ats ? `Moki ${b.ger} iš ${b.n}` : kiek(s.dalys.length, "skirsnis", "skirsniai", "skirsnių")}</span>${juosta(b)}</button></li>`; }).join("")}</ul>`).join("")}
   <fieldset><legend>Kada rodyti atsakymus</legend><div class="seg">
   <label><input type="radio" name="r" value="iskart" ${db.rezimas === "iskart" ? "checked" : ""}>Iškart</label>
   <label><input type="radio" name="r" value="gale" ${db.rezimas === "gale" ? "checked" : ""}>Testo pabaigoje</label></div></fieldset>
-  <h2>Knygos skyriai</h2><p class="mute">Skyriaus dėmė tamsėja gerėjant tavo rezultatui.</p>
-  <ul class="list">${SKYRIAI.map(s => { const b = db.best[s.id]; return `<li><button data-go="${s.id}">${deme(s.id, b == null ? 0 : b / 100)}<span><b>${s.pav}</b><span class="mute">${kiek(s.kl.length, "klausimas", "klausimai", "klausimų")}, ${s.psl} psl.</span></span><span class="score">${b == null ? "" : b + " %"}</span></button></li>`; }).join("")}</ul>
-  <footer class="mute"><p>Klausimai tikrina, ką teigia 1985 m. knyga. Dalis jos terminų ir vertinimų pasenę: vietoj oligofrenijos šiandien vartojamas intelekto sutrikimas, vietoj psichopatijos – asmenybės sutrikimas, vietoj isterijos – disociacinis sutrikimas, o homoseksualumas nebelaikomas sutrikimu. Diagnostikai ir gydymui remkis galiojančia klasifikacija ir rekomendacijomis.</p>
-  <p>Rezultatai saugomi tik šioje naršyklėje.</p>${yra || kl ? `<button class="link" id="trinti">Ištrinti mano rezultatus</button>` : ""}</footer>`;
-  app.querySelectorAll("[data-go]").forEach(b => b.onclick = () => eiti("#/testas/" + b.dataset.go));
+  <footer class="mute"><p>Klausimai tikrina, ką teigia 1985 m. knyga. Dalis jos terminų ir vertinimų pasenę: vietoj oligofrenijos šiandien vartojamas intelekto sutrikimas, vietoj psichopatijos – asmenybės sutrikimas, vietoj isterijos – disociacinis sutrikimas, o homoseksualumas nebelaikomas sutrikimu. Diagnostikai ir gydymui remkis galiojančia klasifikacija ir rekomendacijomis.</p></footer>`;
   app.querySelectorAll("[name=r]").forEach(i => i.onchange = () => { db.rezimas = i.value; saugoti(); });
-  const t = document.getElementById("trinti");
-  if (t) t.onclick = () => { if (confirm("Ištrinti visus rezultatus ir klaidų sąrašą?")) { db.best = {}; db.klaidos = []; saugoti(); pradzia(); } };
-  scrollTo(0, 0);
+}
+const atgal = (h, t) => `<div class="top"><button class="link" data-go="${h}">← ${t}</button></div>`;
+const eilute = (go, pav, kl) => { const b = busena(kl);
+  return `<button class="eil" data-go="${go}"><b>${esc(pav)}</b><span class="zen ${b.gerai ? "good" : ""}">${b.gerai ? "✓ Gerai" : b.ats ? b.pr + " %" : "Pradėti"}</span><span class="mute">${b.ats ? `Teisingai ${b.ger} iš ${b.n}` : kiek(b.n, "klausimas", "klausimai", "klausimų")}</span>${juosta(b)}</button>`; };
+function skyrius(s) {
+  const b = busena(s.kl), sp = s.dalys.filter(d => busena(d.kl).gerai).length;
+  app.innerHTML = `${atgal("#/", "Visi skyriai")}<div class="kel">${deme(s.id, b.pr / 100)}<div><h1 style="font-size:1.75rem">${s.pav}</h1><p class="mute">Knygos ${s.psl} psl.</p></div></div>
+  <p>Gerai išspręsta skirsnių: ${sp} iš ${s.dalys.length}</p>
+  <div class="row"><button class="btn main" data-go="#/testas/${s.id}">Visas skyrius, ${kiek(s.kl.length, "klausimas", "klausimai", "klausimų")}</button></div>
+  <h2>Skirsniai</h2>${s.dalys.map((d, i) => eilute(`#/testas/${s.id}/${i}`, d.pav, d.kl)).join("")}`;
+}
+function rezultatai() {
+  const v = busena(VISI), ger = SKIRSN.filter(d => busena(d.kl).gerai).length, skg = SKYRIAI.filter(s => busena(s.kl).gerai).length;
+  app.innerHTML = `<h1 style="padding-top:1.5rem">Mano rezultatai</h1>
+  <div class="sk"><div><span class="did">${ger}</span>iš ${SKIRSN.length} skirsnių testų išspręsta gerai</div><div><span class="did">${skg}</span>iš ${SKYRIAI.length} skyrių išmokta</div><div><span class="did">${v.ger}</span>iš ${v.n} klausimų atsakyta teisingai</div></div>
+  <p class="mute">Gerai – kai atsakyta į visus klausimus ir teisingų yra bent ${RIBA} %. Skaičiuojamas paskutinis atsakymas į kiekvieną klausimą.</p>
+  <h2 class="part">Pagal skyrius</h2>${SKYRIAI.map(s => eilute("#/skyrius/" + s.id, s.pav, s.kl).replace(">Pradėti<", ">Nespręsta<")).join("")}
+  <h2 class="part">Paskutiniai testai</h2>${db.istorija.length ? `<ul class="ist">${db.istorija.map(i => `<li><span>${esc(i.pav)}<br><span class="mute">${new Date(i.d).toLocaleString("lt-LT", { dateStyle: "short", timeStyle: "short" })}</span></span><span class="score ${i.ger / i.n >= RIBA / 100 ? "good" : ""}">${i.ger} iš ${i.n}</span></li>`).join("")}</ul>` : `<p class="mute">Čia matysi baigtus testus.</p>`}
+  <footer class="mute"><p>Rezultatai saugomi tik šioje naršyklėje.</p><button class="link" id="trinti">Ištrinti mano rezultatus</button></footer>`;
+  document.getElementById("trinti").onclick = () => { if (confirm("Ištrinti visus rezultatus ir klaidų sąrašą?")) { db = { best: {}, klaidos: [], rezimas: db.rezimas, zin: {}, istorija: [], nebaigtas: null }; saugoti(); marsrutas(); } };
+}
+function klaidos() {
+  const kl = klaiduKl();
+  app.innerHTML = `<h1 style="padding-top:1.5rem">Klaidos</h1>${kl.length ? `<p>Teisingai atsakytas klausimas iš šio sąrašo dingsta.</p>
+  <div class="row"><button class="btn main" data-go="#/testas/klaidos">Kartoti ${kl.length > 25 ? "25 iš " + kl.length : kiek(kl.length, "klausimą", "klausimus", "klausimų")}</button></div>
+  ${SKYRIAI.filter(s => s.kl.some(k => kl.includes(k))).map(s => `<h2 class="part">${s.pav}</h2>${s.kl.filter(k => kl.includes(k)).map(k => `<div class="res"><p>${esc(k.q)} <span class="mute">(${k.p} psl.)</span></p></div>`).join("")}`).join("")}`
+  : `<p>Klaidų nėra. Čia atsiras klausimai, į kuriuos atsakysi neteisingai.</p><div class="row"><button class="btn main" data-go="#/">Rinktis testą</button></div>`}`;
 }
 
-function pradeti(pav, kl, id) {
-  T_ = { pav, id, i: 0, gale: db.rezimas === "gale", kl: mais(kl).map(k => ({ k, ats: k.t === "P" ? k.pairs.map(() => "") : [], baigta: false,
+function pradeti(pav, kl, is) {
+  T_ = { pav, is, kelias: location.hash, i: 0, gale: db.rezimas === "gale", kl: mais(kl).map(k => ({ k, ats: k.t === "P" ? k.pairs.map(() => "") : [], baigta: false,
     var: k.t === "T" ? ["Teisinga", "Neteisinga"] : mais(k.t === "P" ? k.pairs.map(p => p[1]) : [...k.ok, ...k.bad]) })) };
-  klausimas();
+  klausimas(true);
+}
+function issaugoti() {
+  if (!T_.kl.some(u => u.baigta)) return;
+  db.nebaigtas = { ...T_, kl: T_.kl.map(u => ({ ...u, k: u.k.id })) }; saugoti();
+}
+function atkurti() {
+  const n = db.nebaigtas, kl = n.kl.map(u => ({ ...u, k: VISI.find(k => k.id === u.k) }));
+  if (kl.some(u => !u.k)) { db.nebaigtas = null; saugoti(); return false; }
+  T_ = { ...n, kl }; klausimas(true); return true;
 }
 const teisingai = u => u.k.t === "P" ? u.k.pairs.every((p, i) => p[1] === u.ats[i]) : u.ats.length === u.k.ok.length && u.ats.every(a => u.k.ok.includes(a));
 const pilnas = u => u.k.t === "P" ? u.ats.every(Boolean) : u.ats.length > 0;
@@ -148,12 +239,12 @@ function klausimas(fokusas) {
   else kunas = u.var.map((v, i) => { const paz = u.ats.includes(v), ok = k.ok.includes(v), kl = rod ? (ok ? "ok" : paz ? "no" : "") : "";
     return `<button class="opt ${k.t === "M" ? "sq" : ""} ${kl}" data-i="${i}" aria-pressed="${paz}" ${rod ? "disabled" : ""}><i aria-hidden="true">${rod ? (ok ? "✓" : paz ? "✕" : "") : paz ? "✓" : ""}</i><span>${esc(v)}${rod && ok && !paz ? " <b>(teisingas)</b>" : ""}</span></button>`; }).join("");
   const pask = T_.i === n - 1, iskartS = !T_.gale && (k.t === "S" || k.t === "T");
-  app.innerHTML = `<div class="top"><button class="link" id="atgal">Baigti</button><span class="mute">${T_.i + 1} iš ${n}</span></div>
+  app.innerHTML = `<div class="top"><button class="link" id="atgal">← Grįžti</button><span class="mute">${T_.i + 1} iš ${n}</span></div>
   <div class="bar"><i style="width:${(T_.i + (u.baigta ? 1 : 0)) / n * 100}%"></i></div>
-  <p class="mute">${esc(T_.id ? T_.pav : k.sk.pav)}</p><h2 class="q" id="kl" tabindex="-1">${esc(k.q)}</h2><p class="mute">${nuor}</p>${kunas}
+  <p class="mute">${esc(T_.pav)}</p><h2 class="q" id="kl" tabindex="-1">${esc(k.q)}</h2><p class="mute">${nuor}</p>${kunas}
   <div aria-live="polite">${rod ? `<div class="why"><strong class="${teisingai(u) ? "good" : "bad"}">${teisingai(u) ? "Teisingai" : "Neteisingai"}</strong>${esc(k.why)} <span class="mute">(${k.p} psl.)</span></div>` : ""}</div>
-  <div class="row">${iskartS && !rod ? "" : `<button class="btn main" id="toliau" ${pilnas(u) ? "" : "disabled"}>${!rod && !T_.gale ? "Tikrinti" : pask ? "Rodyti rezultatą" : "Toliau"}</button>`}${T_.gale && T_.i ? `<button class="btn" id="pries">Ankstesnis</button>` : ""}</div>`;
-  document.getElementById("atgal").onclick = () => eiti("#/");
+  <div class="row">${iskartS && !rod ? "" : `<button class="btn main" id="toliau" ${pilnas(u) ? "" : "disabled"}>${!rod && !T_.gale ? "Tikrinti" : pask ? "Rodyti rezultatą" : "Toliau"}</button>`}${T_.i ? `<button class="btn" id="pries">Ankstesnis</button>` : ""}</div>`;
+  document.getElementById("atgal").onclick = () => eiti(T_.is);
   app.querySelectorAll(".opt").forEach(b => b.onclick = () => {
     const v = u.var[b.dataset.i];
     u.ats = k.t === "M" ? (u.ats.includes(v) ? u.ats.filter(a => a !== v) : [...u.ats, v]) : [v];
@@ -166,25 +257,25 @@ function klausimas(fokusas) {
     if (!T_.gale && !u.baigta) return tikrinti(u);
     if (T_.gale) u.baigta = true;
     if (pask) return rezultatas();
-    T_.i++; klausimas(true);
+    T_.i++; issaugoti(); klausimas(true);
   };
   const pr = document.getElementById("pries"); if (pr) pr.onclick = () => { T_.i--; klausimas(true); };
   if (fokusas) { scrollTo(0, 0); document.getElementById("kl").focus({ preventScroll: true }); }
 }
-function irasyti(u) { db.klaidos = db.klaidos.filter(x => x !== u.k.id); if (!teisingai(u)) db.klaidos.push(u.k.id); saugoti(); }
+function irasyti(u) { db.klaidos = db.klaidos.filter(x => x !== u.k.id); const g = teisingai(u); if (!g) db.klaidos.push(u.k.id); db.zin[u.k.id] = g ? 1 : 0; saugoti(); }
 function tikrinti(u) {
-  u.baigta = true; irasyti(u); klausimas();
+  u.baigta = true; irasyti(u); issaugoti(); klausimas();
   const t = document.getElementById("toliau"); t.focus({ preventScroll: true }); t.scrollIntoView({ block: "nearest" });
 }
 function rezultatas() {
   const t = T_, n = t.kl.length, ger = t.kl.filter(teisingai).length, pr = Math.round(ger / n * 100), blogi = t.kl.filter(u => !teisingai(u));
   if (t.gale) t.kl.forEach(irasyti);
-  if (t.id) { db.best[t.id] = Math.max(db.best[t.id] || 0, pr); saugoti(); }
+  db.nebaigtas = null; db.istorija = [{ pav: t.pav, ger, n, d: Date.now() }, ...db.istorija].slice(0, 30); saugoti(); T_ = null;
   const tekstas = (u, ok) => u.k.t === "P" ? u.k.pairs.map((p, i) => p[0] + " – " + (ok ? p[1] : u.ats[i])).join("; ") : (ok ? u.k.ok : u.ats).join("; ");
-  app.innerHTML = `<p class="mute">${esc(t.pav)}</p><h1 class="big" tabindex="-1" id="kl">${pr} %</h1><p>Teisingai ${ger} iš ${n}.</p>
-  <div class="row"><button class="btn main" id="dar">Kartoti testą</button><button class="btn" id="namo">Visi skyriai</button></div>
+  app.innerHTML = `<p class="mute" style="padding-top:1.5rem">${esc(t.pav)}</p><h1 class="big" tabindex="-1" id="kl">${pr} %</h1><p>Teisingai ${ger} iš ${n}.</p>
+  <div class="row"><button class="btn main" id="dar">Kartoti testą</button><button class="btn" id="namo">← Grįžti</button><button class="btn" id="rez">Mano rezultatai</button></div>
   ${blogi.length ? `<h2>Ką verta pakartoti</h2><br>${blogi.map(u => `<div class="res"><p><b>${esc(u.k.q)}</b></p><p class="bad">Tavo atsakymas: ${esc(tekstas(u, false))}</p><p class="good">Teisingas: ${esc(tekstas(u, true))}</p><p>${esc(u.k.why)} <span class="mute">(${u.k.p} psl.)</span></p></div>`).join("")}` : `<p>Klaidų nėra.</p>`}`;
-  document.getElementById("dar").onclick = marsrutas; document.getElementById("namo").onclick = () => eiti("#/");
+  document.getElementById("dar").onclick = marsrutas; document.getElementById("namo").onclick = () => eiti(t.is); document.getElementById("rez").onclick = () => eiti("#/rezultatai");
   scrollTo(0, 0); document.getElementById("kl").focus({ preventScroll: true });
 }
 document.addEventListener("keydown", e => {
