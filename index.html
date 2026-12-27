@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Psichopatologijos testai</title>
+<meta name="description" content="Savikontrolės testai pagal A. Dembinsko ir I. Eglyčio „Bendrosios psichopatologijos“ skyrius">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path fill='%233a3a9c' d='M16 6C11 2 4 5 5 12s-3 9 2 13 6-1 9 3c3-4 4 1 9-3s1-6 2-13S21 2 16 6z'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#e9ecf1;--card:#f8f9fb;--ink:#1a1f33;--mute:#566079;--line:#cbd1dd;--acc:#3a3a9c;--onacc:#fff;--soft:#dcdff0;--ok:#17694c;--okbg:#d6ebe1;--no:#a3302a;--nobg:#f5dcd8}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#12151f;--card:#1b2030;--ink:#e6e9f2;--mute:#9aa4bd;--line:#333b52;--acc:#a9adf5;--onacc:#14162b;--soft:#272d49;--ok:#7fd3ae;--okbg:#17352b;--no:#f2a199;--nobg:#432422}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.5 Figtree,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+main{max-width:46rem;margin:0 auto;padding:1.5rem 1rem 4rem}
+h1,h2{font-family:"Bricolage Grotesque",Figtree,system-ui,sans-serif;line-height:1.15;margin:0;text-wrap:balance}
+h1{font-size:clamp(1.9rem,7vw,2.9rem);letter-spacing:-.02em}
+h2{font-size:1.3rem}
+p{margin:.5rem 0}
+.mute{color:var(--mute);font-size:.94rem}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.btn{min-height:3rem;padding:.6rem 1.15rem;border:1.5px solid var(--acc);border-radius:.6rem;background:transparent;color:var(--acc);font-weight:600}
+.btn.main{background:var(--acc);color:var(--onacc)}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:.6rem;margin:1rem 0}
+fieldset{border:0;padding:0;margin:1.4rem 0 1.8rem}
+legend{padding:0;font-weight:600;margin-bottom:.4rem}
+.seg{display:grid;grid-template-columns:1fr 1fr;border:1.5px solid var(--line);border-radius:.6rem;overflow:hidden;max-width:26rem}
+.seg label{position:relative;padding:.65rem .5rem;text-align:center;cursor:pointer}
+.seg input{position:absolute;opacity:0;inset:0}
+.seg label:has(:checked){background:var(--soft);font-weight:600}
+.seg label:has(:focus-visible){outline:3px solid var(--acc);outline-offset:-3px}
+.list{list-style:none;margin:.8rem 0 0;padding:0;border-top:1px solid var(--line)}
+.list button{display:grid;grid-template-columns:3.6rem 1fr auto;gap:.9rem;align-items:center;width:100%;min-height:4.4rem;padding:.5rem .2rem;text-align:left;background:none;border:0;border-bottom:1px solid var(--line)}
+.list button:hover{background:var(--card)}
+.list b{display:block;font-weight:600;line-height:1.3}
+.score{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+svg.blot{width:3.6rem;height:3.2rem;color:var(--acc);display:block}
+.top{display:flex;align-items:center;gap:.8rem;justify-content:space-between}
+.link{background:none;border:0;padding:.6rem 0;color:var(--acc);font-weight:600;text-decoration:underline;text-underline-offset:.2em}
+.bar{height:.4rem;background:var(--line);border-radius:1rem;overflow:hidden;margin:.4rem 0 1.6rem}
+.bar i{display:block;height:100%;background:var(--acc);transition:width .25s}
+.q{font-size:1.35rem;font-weight:500;margin:.3rem 0 1.1rem}
+.opt{display:flex;gap:.8rem;align-items:center;width:100%;min-height:3.4rem;padding:.7rem .9rem;margin:.55rem 0;text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:.6rem;line-height:1.35}
+.opt i{flex:none;width:1.35rem;height:1.35rem;border:1.5px solid var(--mute);border-radius:50%;display:grid;place-items:center;font:700 .85rem/1 Figtree,sans-serif}
+.opt.sq i{border-radius:.3rem}
+.opt[aria-pressed=true]{border-color:var(--acc);background:var(--soft)}
+.opt[aria-pressed=true] i{background:var(--acc);border-color:var(--acc);color:var(--onacc)}
+.opt.ok,.pair.ok{border-color:var(--ok);background:var(--okbg)}
+.opt.no,.pair.no{border-color:var(--no);background:var(--nobg)}
+.opt.ok i{background:var(--ok);border-color:var(--ok);color:var(--bg)}
+.opt.no i{background:var(--no);border-color:var(--no);color:var(--bg)}
+.opt:disabled{color:inherit;cursor:default;opacity:1}
+.pair{display:grid;grid-template-columns:1fr;gap:.4rem;padding:.75rem .9rem;margin:.55rem 0;background:var(--card);border:1.5px solid var(--line);border-radius:.6rem}
+.pair select{width:100%;min-height:2.8rem;padding:.4rem .5rem;border:1.5px solid var(--line);border-radius:.45rem;background:var(--bg)}
+.pair select:disabled{opacity:1;color:inherit}
+@media(min-width:36rem){.pair{grid-template-columns:2fr 3fr;align-items:center}}
+.why{margin:1.1rem 0;padding:.9rem 1rem;border-radius:.6rem;background:var(--soft)}
+.why strong{display:block}
+.big{font:700 clamp(3rem,16vw,5rem)/1 "Bricolage Grotesque",sans-serif;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.res{padding:1rem 0;border-top:1px solid var(--line)}
+.res p{margin:.25rem 0}
+.bad{color:var(--no)}.good{color:var(--ok)}
+footer{margin-top:2.5rem;padding-top:1rem;border-top:1px solid var(--line)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="rasalas"><feGaussianBlur stdDeviation="2.2"/><feColorMatrix values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 22 -9"/></filter></svg>
+<main id="app"></main>
+<noscript>Testams reikia įjungto „JavaScript“.</noscript>
+<script src="klausimai.js"></script>
+<script>
+"use strict";
+const app = document.getElementById("app"), RAKTAS = "psichopatologija-v1";
+let db = { best: {}, klaidos: [], rezimas: "iskart" };
+try { db = Object.assign(db, JSON.parse(localStorage.getItem(RAKTAS)) || {}); } catch (e) {}
+const saugoti = () => { try { localStorage.setItem(RAKTAS, JSON.stringify(db)); } catch (e) {} };
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const hash = s => { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h >>> 0; };
+const mais = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const kiek = (n, v, d, k) => n + " " + (n % 10 === 1 && n % 100 !== 11 ? v : n % 10 >= 2 && (n % 100 < 10 || n % 100 >= 20) ? d : k);
+const VISI = [];
+SKYRIAI.forEach(s => s.kl.forEach(k => { k.id = hash(k.q); k.sk = s; VISI.push(k); }));
+
+/* Simetriška rašalo dėmė: kiekvienam skyriui sava, tamsėja gerėjant rezultatui */
+function deme(id, lygis) {
+  let x = hash(id); const r = () => (x = Math.imul(x ^ (x >>> 15), 2246822519) + 1013904223 >>> 0) / 4294967296;
+  let c = ""; const n = 7 + Math.floor(r() * 4);
+  for (let i = 0; i < n; i++) { const y = 8 + i * 48 / n, w = 3 + r() * 9, dx = r() * 17; c += `<ellipse cx="${36 - dx}" cy="${y + r() * 5}" rx="${w}" ry="${2.5 + r() * 6}" transform="rotate(${r() * 80 - 40} ${36 - dx} ${y})"/>`; }
+  for (let i = 0; i < 3; i++) c += `<circle cx="${5 + r() * 14}" cy="${8 + r() * 46}" r="${2 + r() * 1.6}"/>`;
+  return `<svg class="blot" viewBox="0 0 72 64" aria-hidden="true"><g filter="url(#rasalas)" fill="currentColor" opacity="${(.2 + .8 * lygis).toFixed(2)}"><g>${c}</g><g transform="matrix(-1 0 0 1 72 0)">${c}</g></g></svg>`;
+}
+
+let T_ = null; // vykdomas testas
+const eiti = h => { if (location.hash === h) marsrutas(); else location.hash = h; };
+function marsrutas() {
+  const [, kas, id] = location.hash.split("/");
+  if (kas === "testas") {
+    const s = SKYRIAI.find(s => s.id === id);
+    if (s) return pradeti(s.pav, s.kl, s.id);
+    if (id === "misrus") return pradeti("Mišrus testas", mais(VISI).slice(0, 25));
+    if (id === "klaidos") { const k = VISI.filter(k => db.klaidos.includes(k.id)); if (k.length) return pradeti("Klaidų kartojimas", mais(k).slice(0, 25)); }
+  }
+  pradzia();
+}
+window.addEventListener("hashchange", marsrutas);
+
+function pradzia() {
+  T_ = null;
+  const kl = VISI.filter(k => db.klaidos.includes(k.id)).length, yra = Object.keys(db.best).length;
+  app.innerHTML = `<h1>Psichopatologijos testai</h1>
+  <p>${kiek(VISI.length, "klausimas", "klausimai", "klausimų")} pagal A. Dembinsko ir I. Eglyčio knygą „Bendroji psichopatologija“ (1985).</p>
+  <div class="row"><button class="btn main" data-go="misrus">Mišrus testas, 25 klausimai</button>
+  <button class="btn" data-go="klaidos" ${kl ? "" : "disabled"}>${kl ? `Kartoti klaidas (${kl})` : "Klaidų dar nėra"}</button></div>
+  <fieldset><legend>Kada rodyti atsakymus</legend><div class="seg">
+  <label><input type="radio" name="r" value="iskart" ${db.rezimas === "iskart" ? "checked" : ""}>Iškart</label>
+  <label><input type="radio" name="r" value="gale" ${db.rezimas === "gale" ? "checked" : ""}>Testo pabaigoje</label></div></fieldset>
+  <h2>Knygos skyriai</h2><p class="mute">Skyriaus dėmė tamsėja gerėjant tavo rezultatui.</p>
+  <ul class="list">${SKYRIAI.map(s => { const b = db.best[s.id]; return `<li><button data-go="${s.id}">${deme(s.id, b == null ? 0 : b / 100)}<span><b>${s.pav}</b><span class="mute">${kiek(s.kl.length, "klausimas", "klausimai", "klausimų")}, ${s.psl} psl.</span></span><span class="score">${b == null ? "" : b + " %"}</span></button></li>`; }).join("")}</ul>
+  <footer class="mute"><p>Klausimai tikrina, ką teigia 1985 m. knyga. Dalis jos terminų ir vertinimų pasenę: vietoj oligofrenijos šiandien vartojamas intelekto sutrikimas, vietoj psichopatijos – asmenybės sutrikimas, vietoj isterijos – disociacinis sutrikimas, o homoseksualumas nebelaikomas sutrikimu. Diagnostikai ir gydymui remkis galiojančia klasifikacija ir rekomendacijomis.</p>
+  <p>Rezultatai saugomi tik šioje naršyklėje.</p>${yra || kl ? `<button class="link" id="trinti">Ištrinti mano rezultatus</button>` : ""}</footer>`;
+  app.querySelectorAll("[data-go]").forEach(b => b.onclick = () => eiti("#/testas/" + b.dataset.go));
+  app.querySelectorAll("[name=r]").forEach(i => i.onchange = () => { db.rezimas = i.value; saugoti(); });
+  const t = document.getElementById("trinti");
+  if (t) t.onclick = () => { if (confirm("Ištrinti visus rezultatus ir klaidų sąrašą?")) { db.best = {}; db.klaidos = []; saugoti(); pradzia(); } };
+  scrollTo(0, 0);
+}
+
+function pradeti(pav, kl, id) {
+  T_ = { pav, id, i: 0, gale: db.rezimas === "gale", kl: mais(kl).map(k => ({ k, ats: k.t === "P" ? k.pairs.map(() => "") : [], baigta: false,
+    var: k.t === "T" ? ["Teisinga", "Neteisinga"] : mais(k.t === "P" ? k.pairs.map(p => p[1]) : [...k.ok, ...k.bad]) })) };
+  klausimas();
+}
+const teisingai = u => u.k.t === "P" ? u.k.pairs.every((p, i) => p[1] === u.ats[i]) : u.ats.length === u.k.ok.length && u.ats.every(a => u.k.ok.includes(a));
+const pilnas = u => u.k.t === "P" ? u.ats.every(Boolean) : u.ats.length > 0;
+
+function klausimas(fokusas) {
+  const u = T_.kl[T_.i], k = u.k, n = T_.kl.length, rod = u.baigta && !T_.gale;
+  const nuor = { S: "Pasirink vieną atsakymą", M: "Pažymėk visus teisingus atsakymus", T: "Ar teiginys teisingas?", P: "Kiekvienam parink porą" }[k.t];
+  let kunas;
+  if (k.t === "P") kunas = k.pairs.map((p, i) => `<label class="pair ${rod ? (p[1] === u.ats[i] ? "ok" : "no") : ""}"><span><b>${esc(p[0])}</b>${rod && p[1] !== u.ats[i] ? `<br>Teisingai: ${esc(p[1])}` : ""}</span>
+    <select data-i="${i}" ${rod ? "disabled" : ""}><option value="">Pasirink…</option>${u.var.map(v => `<option ${v === u.ats[i] ? "selected" : ""}>${esc(v)}</option>`).join("")}</select></label>`).join("");
+  else kunas = u.var.map((v, i) => { const paz = u.ats.includes(v), ok = k.ok.includes(v), kl = rod ? (ok ? "ok" : paz ? "no" : "") : "";
+    return `<button class="opt ${k.t === "M" ? "sq" : ""} ${kl}" data-i="${i}" aria-pressed="${paz}" ${rod ? "disabled" : ""}><i aria-hidden="true">${rod ? (ok ? "✓" : paz ? "✕" : "") : paz ? "✓" : ""}</i><span>${esc(v)}${rod && ok && !paz ? " <b>(teisingas)</b>" : ""}</span></button>`; }).join("");
+  const pask = T_.i === n - 1, iskartS = !T_.gale && (k.t === "S" || k.t === "T");
+  app.innerHTML = `<div class="top"><button class="link" id="atgal">Baigti</button><span class="mute">${T_.i + 1} iš ${n}</span></div>
+  <div class="bar"><i style="width:${(T_.i + (u.baigta ? 1 : 0)) / n * 100}%"></i></div>
+  <p class="mute">${esc(T_.id ? T_.pav : k.sk.pav)}</p><h2 class="q" id="kl" tabindex="-1">${esc(k.q)}</h2><p class="mute">${nuor}</p>${kunas}
+  <div aria-live="polite">${rod ? `<div class="why"><strong class="${teisingai(u) ? "good" : "bad"}">${teisingai(u) ? "Teisingai" : "Neteisingai"}</strong>${esc(k.why)} <span class="mute">(${k.p} psl.)</span></div>` : ""}</div>
+  <div class="row">${iskartS && !rod ? "" : `<button class="btn main" id="toliau" ${pilnas(u) ? "" : "disabled"}>${!rod && !T_.gale ? "Tikrinti" : pask ? "Rodyti rezultatą" : "Toliau"}</button>`}${T_.gale && T_.i ? `<button class="btn" id="pries">Ankstesnis</button>` : ""}</div>`;
+  document.getElementById("atgal").onclick = () => eiti("#/");
+  app.querySelectorAll(".opt").forEach(b => b.onclick = () => {
+    const v = u.var[b.dataset.i];
+    u.ats = k.t === "M" ? (u.ats.includes(v) ? u.ats.filter(a => a !== v) : [...u.ats, v]) : [v];
+    if (iskartS) return tikrinti(u);
+    klausimas(); app.querySelectorAll(".opt")[b.dataset.i].focus({ preventScroll: true });
+  });
+  app.querySelectorAll("select").forEach(s => s.onchange = () => { u.ats[s.dataset.i] = s.selectedIndex ? u.var[s.selectedIndex - 1] : ""; document.getElementById("toliau").disabled = !pilnas(u); });
+  const t = document.getElementById("toliau");
+  if (t) t.onclick = () => {
+    if (!T_.gale && !u.baigta) return tikrinti(u);
+    if (T_.gale) u.baigta = true;
+    if (pask) return rezultatas();
+    T_.i++; klausimas(true);
+  };
+  const pr = document.getElementById("pries"); if (pr) pr.onclick = () => { T_.i--; klausimas(true); };
+  if (fokusas) { scrollTo(0, 0); document.getElementById("kl").focus({ preventScroll: true }); }
+}
+function irasyti(u) { db.klaidos = db.klaidos.filter(x => x !== u.k.id); if (!teisingai(u)) db.klaidos.push(u.k.id); saugoti(); }
+function tikrinti(u) {
+  u.baigta = true; irasyti(u); klausimas();
+  const t = document.getElementById("toliau"); t.focus({ preventScroll: true }); t.scrollIntoView({ block: "nearest" });
+}
+function rezultatas() {
+  const t = T_, n = t.kl.length, ger = t.kl.filter(teisingai).length, pr = Math.round(ger / n * 100), blogi = t.kl.filter(u => !teisingai(u));
+  if (t.gale) t.kl.forEach(irasyti);
+  if (t.id) { db.best[t.id] = Math.max(db.best[t.id] || 0, pr); saugoti(); }
+  const tekstas = (u, ok) => u.k.t === "P" ? u.k.pairs.map((p, i) => p[0] + " – " + (ok ? p[1] : u.ats[i])).join("; ") : (ok ? u.k.ok : u.ats).join("; ");
+  app.innerHTML = `<p class="mute">${esc(t.pav)}</p><h1 class="big" tabindex="-1" id="kl">${pr} %</h1><p>Teisingai ${ger} iš ${n}.</p>
+  <div class="row"><button class="btn main" id="dar">Kartoti testą</button><button class="btn" id="namo">Visi skyriai</button></div>
+  ${blogi.length ? `<h2>Ką verta pakartoti</h2><br>${blogi.map(u => `<div class="res"><p><b>${esc(u.k.q)}</b></p><p class="bad">Tavo atsakymas: ${esc(tekstas(u, false))}</p><p class="good">Teisingas: ${esc(tekstas(u, true))}</p><p>${esc(u.k.why)} <span class="mute">(${u.k.p} psl.)</span></p></div>`).join("")}` : `<p>Klaidų nėra.</p>`}`;
+  document.getElementById("dar").onclick = marsrutas; document.getElementById("namo").onclick = () => eiti("#/");
+  scrollTo(0, 0); document.getElementById("kl").focus({ preventScroll: true });
+}
+document.addEventListener("keydown", e => {
+  if (!T_ || e.ctrlKey || e.metaKey || e.altKey || !/^[1-9]$/.test(e.key) || e.target.tagName === "SELECT") return;
+  const b = app.querySelectorAll(".opt")[e.key - 1]; if (b && !b.disabled) b.click();
+});
+marsrutas();
+</script>
+</body>
+</html>
