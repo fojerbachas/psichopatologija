@@ -43,7 +43,7 @@ const mais = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { cons
 const kiek = (n, v, d, k) => n + " " + (n % 10 === 1 && n % 100 !== 11 ? v : n % 10 >= 2 && (n % 100 < 10 || n % 100 >= 20) ? d : k);
 const klausimu = n => kiek(n, "klausimas", "klausimai", "klausimų");
 const psl = (a, b) => (b && b !== a ? a + "–" + b : a) + " psl.";
-VISI.forEach(k => { k.id = hash(k.q); });
+// k.id ateina iš duomenų ir nesikeičia pataisius klausimo tekstą, todėl išlieka sukaupti rezultatai
 SKYRIAI.forEach((c, i) => { c.nr = i + 1; c.dalys = c.sk.map(([id, pav, nuo, iki]) => ({ id, pav, nuo, iki, sky: c, kl: VISI.filter(k => k.s === id) })); c.kl = c.dalys.flatMap(d => d.kl); });
 const SKIRSN = SKYRIAI.flatMap(c => c.dalys), skirsnis = id => SKIRSN.find(d => d.id === id);
 LIGOS.forEach(l => {
@@ -117,7 +117,7 @@ app.addEventListener("click", e => {
 function vartai() {
   app.innerHTML = `<div class="hero vartai">${deme("rasalas-7", 1)}<h1>Psichopatologijos testai</h1>
   <p>Pasitikrink žinias pagal A. Dembinsko ir I. Eglyčio knygą „Bendroji psichopatologija“.</p>
-  <ul class="lauks"><li><b>${VISI.length}</b><span>klausimai, kiekvienas su užuomina, paaiškinimu ir knygos puslapiu</span></li>
+  <ul class="lauks"><li><b>${VISI.length}</b><span>klausimai, lengvai suformuluoti, su užuomina, išsamiu paaiškinimu ir knygos puslapiu</span></li>
   <li><b>${SKYRIAI.length}</b><span>knygos skyrių, suskirstytų taip, kaip pačioje knygoje</span></li>
   <li><b>${LIGOS.length}</b><span>ligų ir jų grupių; daugiausia dėmesio – šizofrenijai (${klausimu(LIGOS[0].kl.length)})</span></li></ul>
   <form><label for="sl">Slaptažodis</label><div><input id="sl" type="password" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="slk"><button class="btn main">Įeiti</button></div><p class="klaidele" id="slk" role="alert"></p></form></div>`;
@@ -152,7 +152,7 @@ function pradzia() {
   <fieldset><legend>Kada rodyti atsakymus</legend><div class="seg">
   <label><input type="radio" name="r" value="iskart" ${db.rezimas === "iskart" ? "checked" : ""}>Iškart</label>
   <label><input type="radio" name="r" value="gale" ${db.rezimas === "gale" ? "checked" : ""}>Testo pabaigoje</label></div></fieldset>
-  <h2 class="part">Knyga po ranka</h2><p>Prie kiekvieno paaiškinimo nurodytas puslapis. ${PSL ? "Paspausk jį, ir puslapis atsivers čia pat." : "Atidaryk savo turimą knygos PDF, ir tas puslapis atsivers čia pat. Failas lieka tavo įrenginyje ir niekur nesiunčiamas."}</p>
+  <h2 class="part">Knyga po ranka</h2><p>Prie kiekvieno paaiškinimo nurodytas puslapis. Dalis „Paprastais žodžiais“ – papildomi pavyzdžiai ir patarimai, kurių knygoje gali nebūti. ${PSL ? "Paspausk jį, ir puslapis atsivers čia pat." : "Atidaryk savo turimą knygos PDF, ir tas puslapis atsivers čia pat. Failas lieka tavo įrenginyje ir niekur nesiunčiamas."}</p>
   <div class="row"><button class="btn" data-psl="3">Atidaryti knygą</button></div>
   <footer class="mute"><p>Klausimai tikrina, ką teigia 1985 m. knyga. Dalis jos terminų ir vertinimų pasenę, pavyzdžiui, homoseksualumas nebelaikomas sutrikimu, o daugelio ligų pavadinimai pasikeitę. Diagnostikai ir gydymui remkis galiojančia klasifikacija ir rekomendacijomis.</p></footer>`;
   app.querySelectorAll("[name=r]").forEach(i => i.onchange = () => { db.rezimas = i.value; saugoti(); });
@@ -221,11 +221,11 @@ function atkurti() {
 const teisingai = u => u.k.t === "P" ? u.k.pairs.every((p, i) => p[1] === u.ats[i]) : u.ats.length === u.k.ok.length && u.ats.every(a => u.k.ok.includes(a));
 const pilnas = u => u.k.t === "P" ? u.ats.every(Boolean) : u.ats.length > 0;
 const tekstas = (u, ok) => u.k.t === "P" ? u.k.pairs.map((p, i) => p[0] + " – " + (ok ? p[1] : u.ats[i])).join("; ") : (ok ? u.k.ok : u.ats).join("; ");
-const paaiskinimas = k => `<p class="es">${esc(k.why)}</p><p>${esc(k.d)}</p>${k.n ? `<p class="past"><b>Ne iš knygos:</b> ${esc(k.n)}</p>` : ""}<button class="psln" data-psl="${k.p}">Atversti knygą, ${psl(k.p, k.p2)}</button>`;
+const paaiskinimas = k => `<p class="es">${esc(k.why)}</p><p>${esc(k.d)}</p><p class="pap"><b>Paprastais žodžiais.</b> ${esc(k.x)}</p>${k.n ? `<p class="past"><b>Ne iš knygos:</b> ${esc(k.n)}</p>` : ""}<button class="psln" data-psl="${k.p}">Atversti knygą, ${psl(k.p, k.p2)}</button>`;
 
 function klausimas(fokusas) {
   const u = T_.kl[T_.i], k = u.k, n = T_.kl.length, rod = u.baigta && !T_.gale, ger = teisingai(u);
-  const nuor = { S: "Pasirink vieną atsakymą", M: "Pažymėk visus teisingus atsakymus", T: "Ar teiginys teisingas?", P: "Kiekvienam parink porą" }[k.t];
+  const nuor = { S: "Pasirink vieną atsakymą", M: `Pažymėk ${k.t === "M" ? k.ok.length : ""} teisingus atsakymus`, T: "Ar teiginys teisingas?", P: "Kiekvienam parink porą" }[k.t];
   let kunas;
   if (k.t === "P") kunas = k.pairs.map((p, i) => `<label class="pair ${rod ? (p[1] === u.ats[i] ? "ok" : "no") : ""}"><span><b>${esc(p[0])}</b>${rod && p[1] !== u.ats[i] ? `<br>Teisingai: ${esc(p[1])}` : ""}</span>
     <select data-i="${i}" ${rod ? "disabled" : ""}><option value="">Pasirink…</option>${u.var.map(v => `<option ${v === u.ats[i] ? "selected" : ""}>${esc(v)}</option>`).join("")}</select></label>`).join("");
