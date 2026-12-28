@@ -1,11 +1,10 @@
 # Psichopatologijos testai
 
-Savikontrolės testai pagal A. Dembinsko ir I. Eglyčio knygos „Bendroji psichopatologija“ (1985) skyrius: 19 skyrių, 61 skirsnis, 258 klausimai.
+Savikontrolės testai pagal A. Dembinsko ir I. Eglyčio knygą „Bendroji psichopatologija“ (1985).
 
-- Keturi klausimų tipai: vienas atsakymas, keli atsakymai, teisinga / neteisinga, poros.
-- Testai pagal skyrius ir skirsnius, mišrus testas, klaidų kartojimas, nebaigto testo tęsimas.
-- Rezultatų puslapis: kiek testų ir klausimų išspręsta gerai.
-- Prie kiekvieno atsakymo – paaiškinimas ir knygos puslapis.
-- Rezultatai saugomi tik naršyklėje.
+- Klausimai pagal 17 knygos skyrių ir pagal 12 ligų, plačiausiai – šizofrenija.
+- Prie kiekvieno klausimo – užuomina, paaiškinimas savais žodžiais ir knygos puslapis.
+- Turimą knygos PDF galima atidaryti naršyklėje; failas niekur nesiunčiamas.
+- Slaptažodis tik pridengia pirmąjį puslapį, bet neapsaugo turinio: repozitorija vieša.
 
-Klausimai yra faile `klausimai.js`, puslapis – `index.html`. Knygos tekstas čia neįkeltas.
+Failai: `duomenys.js` – klausimai, `programa.js` – veikimas, `stilius.css` – išvaizda, `pdfjs/` – PDF.js (Apache 2.0). Knygos tekstas čia neįkeltas.
