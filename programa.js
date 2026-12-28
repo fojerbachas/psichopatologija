@@ -2,11 +2,41 @@
 /* ---------- Duomenys ---------- */
 const { skyriai: SKYRIAI, ligos: LIGOS, kl: VISI } = DUOMENYS;
 const app = document.getElementById("app"), nav = document.getElementById("nav"), RAKTAS = "psichopatologija-v1";
-const TUSCIA = () => ({ klaidos: [], rezimas: "iskart", zin: {}, istorija: [], nebaigtas: null, ieita: false });
+const TUSCIA = () => ({ klaidos: [], rezimas: "iskart", zin: {}, istorija: [], nebaigtas: null, ieita: false, laik: {}, nuo: 0 });
 let db = TUSCIA();
 try { db = Object.assign(db, JSON.parse(localStorage.getItem(RAKTAS)) || {}); } catch (e) {}
-db.zin = db.zin || {};
-const saugoti = () => { try { localStorage.setItem(RAKTAS, JSON.stringify(db)); } catch (e) {} };
+db.zin = db.zin || {}; db.laik = db.laik || {}; db.nuo = db.nuo || 0;
+const saugoti = () => { try { localStorage.setItem(RAKTAS, JSON.stringify(db)); } catch (e) {} siusti(); };
+/* Adresas naršyklėje: #testas-liga-sz, programoje: #/testas/liga/sz */
+const KELIAS = {
+  get hash() { const h = location.hash.slice(1); return "#/" + (h === "pradzia" ? "" : h.replace(/^\//, "").replace(/-/g, "/")); },
+  set hash(v) { location.hash = v.slice(2).replace(/\//g, "-") || "pradzia"; }
+};
+/* ---------- Rezultatų sinchronizavimas (tik privačioje claude.ai versijoje) ---------- */
+let debesis = null, laukia = 0, raso = false;
+function siusti() { if (!debesis) return; clearTimeout(laukia); laukia = setTimeout(rasyti, 1200); }
+async function rasyti() {
+  if (raso) return siusti();
+  raso = true;
+  try { await debesis.set({ zin: db.zin, laik: db.laik, istorija: db.istorija, nuo: db.nuo }); } catch (e) {}
+  raso = false;
+}
+function sujungti(d) { // kiekvienam klausimui paliekamas vėlesnis atsakymas
+  let pak = false;
+  if ((d.nuo || 0) > db.nuo) { db.nuo = d.nuo; for (const i in db.zin) if ((db.laik[i] || 0) < db.nuo) { delete db.zin[i]; delete db.laik[i]; } db.istorija = db.istorija.filter(x => x.d >= db.nuo); pak = true; }
+  for (const i in d.zin || {}) { const l = (d.laik || {})[i] || 0; if (l >= db.nuo && (!(i in db.zin) || l > (db.laik[i] || 0))) { db.zin[i] = d.zin[i]; db.laik[i] = l; pak = true; } }
+  const yra = new Set(db.istorija.map(x => x.d)), nauji = (d.istorija || []).filter(x => x.d >= db.nuo && !yra.has(x.d));
+  if (nauji.length) { db.istorija = [...db.istorija, ...nauji].sort((a, b) => b.d - a.d).slice(0, 30); pak = true; }
+  if (pak) { db.klaidos = Object.keys(db.zin).filter(i => !db.zin[i]).map(Number); try { localStorage.setItem(RAKTAS, JSON.stringify(db)); } catch (e) {} if (!T_ && db.ieita && !dlg.open) marsrutas(); }
+}
+async function prisijungti() {
+  if (!window.claude || !claude.use) return;
+  try {
+    const b = await claude.use("db"); if (!b) return;
+    const dok = b.doc("rezultatai/mano");
+    dok.onSnapshot(s => { if (s.exists) sujungti(s.data()); if (!s.metadata || !s.metadata.fromCache) { if (!debesis) { debesis = dok; if (Object.keys(db.zin).length) siusti(); } } }, () => {});
+  } catch (e) {}
+}
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const hash = s => { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h >>> 0; };
 const mais = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -45,8 +75,9 @@ function deme(id, lygis) {
 }
 
 /* ---------- Maršrutai ---------- */
+const PSL = document.documentElement.dataset.lapai || ""; // privačioje versijoje – puslapių vaizdų aplankas
 let T_ = null, testi = true; // vykdomas testas; ar tęsti nebaigtą (įkėlus puslapį arba paspaudus „Tęsti“)
-const eiti = h => { if (location.hash === h) marsrutas(); else location.hash = h; };
+const eiti = h => { if (KELIAS.hash === h) marsrutas(); else KELIAS.hash = h; };
 function rinkinys(d) { // #/testas/<rūšis>/<id>[/<grupė>][/trumpas]
   const tr = d[d.length - 1] === "trumpas", [r, id, gr] = tr ? d.slice(0, -1) : d, k = (pav, kl, is) => kl && kl.length ? { pav, kl: tr ? mais(kl).slice(0, TRUMPAS) : kl, is } : null;
   if (r === "misrus") return k("Mišrus testas", mais(VISI).slice(0, 25), "#/");
@@ -59,14 +90,14 @@ function rinkinys(d) { // #/testas/<rūšis>/<id>[/<grupė>][/trumpas]
   return null;
 }
 function marsrutas() {
-  const [, kas = "", ...d] = location.hash.split("/"), t = testi; testi = false; T_ = null;
+  const [, kas = "", ...d] = KELIAS.hash.split("/"), t = testi; testi = false; T_ = null;
   nav.hidden = !db.ieita || kas === "testas";
   if (!db.ieita) { testi = t; return vartai(); }
   const kl = klaiduKl().length, akt = { "": 0, skyriai: 1, skyrius: 1, ligos: 2, liga: 2, klaidos: 3, rezultatai: 4 }[kas];
   nav.querySelectorAll("a").forEach((a, i) => i === akt ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
   document.getElementById("navkl").textContent = "Klaidos" + (kl ? ` (${kl > 99 ? "99+" : kl})` : "");
   if (kas === "testas") {
-    if (t && db.nebaigtas && db.nebaigtas.kelias === location.hash && atkurti()) return;
+    if (t && db.nebaigtas && db.nebaigtas.kelias === KELIAS.hash && atkurti()) return;
     const r = rinkinys(d); if (r) return pradeti(r);
     nav.hidden = false;
   }
@@ -121,7 +152,7 @@ function pradzia() {
   <fieldset><legend>Kada rodyti atsakymus</legend><div class="seg">
   <label><input type="radio" name="r" value="iskart" ${db.rezimas === "iskart" ? "checked" : ""}>Iškart</label>
   <label><input type="radio" name="r" value="gale" ${db.rezimas === "gale" ? "checked" : ""}>Testo pabaigoje</label></div></fieldset>
-  <h2 class="part">Knyga po ranka</h2><p>Prie kiekvieno paaiškinimo nurodytas puslapis. Atidaryk savo turimą knygos PDF, ir tas puslapis atsivers čia pat. Failas lieka tavo įrenginyje ir niekur nesiunčiamas.</p>
+  <h2 class="part">Knyga po ranka</h2><p>Prie kiekvieno paaiškinimo nurodytas puslapis. ${PSL ? "Paspausk jį, ir puslapis atsivers čia pat." : "Atidaryk savo turimą knygos PDF, ir tas puslapis atsivers čia pat. Failas lieka tavo įrenginyje ir niekur nesiunčiamas."}</p>
   <div class="row"><button class="btn" data-psl="3">Atidaryti knygą</button></div>
   <footer class="mute"><p>Klausimai tikrina, ką teigia 1985 m. knyga. Dalis jos terminų ir vertinimų pasenę, pavyzdžiui, homoseksualumas nebelaikomas sutrikimu, o daugelio ligų pavadinimai pasikeitę. Diagnostikai ir gydymui remkis galiojančia klasifikacija ir rekomendacijomis.</p></footer>`;
   app.querySelectorAll("[name=r]").forEach(i => i.onchange = () => { db.rezimas = i.value; saugoti(); });
@@ -155,8 +186,12 @@ function rezultatai() {
   <h2 class="part">Pagal ligas</h2>${LIGOS.map(l => eilute("#/liga/" + l.id, l.pav, l.kl, "Nespręsta")).join("")}
   <h2 class="part">Pagal knygos skyrius</h2>${SKYRIAI.map(c => eilute("#/skyrius/" + c.nr, c.nr + ". " + c.pav, c.kl, "Nespręsta")).join("")}
   <h2 class="part">Paskutiniai testai</h2>${db.istorija.length ? `<ul class="ist">${db.istorija.map(i => `<li><span>${esc(i.pav)}<br><span class="mute">${new Date(i.d).toLocaleString("lt-LT", { dateStyle: "short", timeStyle: "short" })}${i.uz ? `, užuominų: ${i.uz}` : ""}</span></span><span class="score ${i.ger / i.n >= RIBA / 100 ? "good" : ""}">${i.ger} iš ${i.n}</span></li>`).join("")}</ul>` : `<p class="mute">Čia matysi baigtus testus.</p>`}
-  <footer class="mute"><p>Rezultatai saugomi tik šioje naršyklėje.</p><button class="link" id="trinti">Ištrinti mano rezultatus</button><br><button class="link" id="iseiti">Grįžti į pirmąjį puslapį (užrakinti)</button></footer>`;
-  document.getElementById("trinti").onclick = () => { if (confirm("Ištrinti visus rezultatus ir klaidų sąrašą?")) { db = Object.assign(TUSCIA(), { rezimas: db.rezimas, ieita: true }); saugoti(); marsrutas(); } };
+  <footer class="mute"><p>${debesis ? "Rezultatai matomi visuose tavo įrenginiuose, kuriuose atidarai šį puslapį." : "Rezultatai saugomi tik šioje naršyklėje."}</p><button class="link" id="trinti">Ištrinti mano rezultatus</button><br><button class="link" id="iseiti">Grįžti į pirmąjį puslapį (užrakinti)</button></footer>`;
+  const tr = document.getElementById("trinti"); let tikrai = false;
+  tr.onclick = () => {
+    if (!tikrai) { tikrai = true; tr.textContent = "Tikrai ištrinti? Paspausk dar kartą"; tr.classList.add("bad"); return; }
+    db = Object.assign(TUSCIA(), { rezimas: db.rezimas, ieita: true, nuo: Date.now() }); saugoti(); marsrutas();
+  };
   document.getElementById("iseiti").onclick = () => { db.ieita = false; saugoti(); eiti("#/"); };
 }
 function klaidos() {
@@ -169,7 +204,7 @@ function klaidos() {
 
 /* ---------- Testas ---------- */
 function pradeti(r) {
-  T_ = { pav: r.pav, is: r.is, kelias: location.hash, i: 0, gale: db.rezimas === "gale", kl: mais(r.kl).map(k => ({ k, ats: k.t === "P" ? k.pairs.map(() => "") : [], baigta: false, uz: false,
+  T_ = { pav: r.pav, is: r.is, kelias: KELIAS.hash, i: 0, gale: db.rezimas === "gale", kl: mais(r.kl).map(k => ({ k, ats: k.t === "P" ? k.pairs.map(() => "") : [], baigta: false, uz: false,
     var: k.t === "T" ? ["Teisinga", "Neteisinga"] : mais(k.t === "P" ? k.pairs.map(p => p[1]) : [...k.ok, ...k.bad]) })) };
   klausimas(true);
 }
@@ -225,7 +260,7 @@ function klausimas(fokusas) {
   const pr = document.getElementById("pries"); if (pr) pr.onclick = () => { T_.i--; klausimas(true); };
   if (fokusas) { scrollTo(0, 0); document.getElementById("kl").focus({ preventScroll: true }); }
 }
-function irasyti(u) { const g = teisingai(u); db.klaidos = db.klaidos.filter(x => x !== u.k.id); if (!g) db.klaidos.push(u.k.id); db.zin[u.k.id] = g ? 1 : 0; saugoti(); }
+function irasyti(u) { const g = teisingai(u); db.klaidos = db.klaidos.filter(x => x !== u.k.id); if (!g) db.klaidos.push(u.k.id); db.zin[u.k.id] = g ? 1 : 0; db.laik[u.k.id] = Date.now(); saugoti(); }
 function tikrinti(u) {
   u.baigta = true; irasyti(u); issaugoti(); klausimas();
   document.getElementById("toliau").focus({ preventScroll: true });
@@ -260,7 +295,7 @@ async function atverti(f) {
   range.requestDataRange = (a, b) => f.slice(a, b).arrayBuffer().then(d => range.onDataRange(a, new Uint8Array(d)));
   pdf = await pdfjsLib.getDocument({ range, disableAutoFetch: true, disableStream: true }).promise;
 }
-const virsus = t => `<div class="virs"><button id="kp" aria-label="Ankstesnis puslapis" ${pdf ? "" : "hidden"}>←</button><b>${t}</b><button id="kt" aria-label="Kitas puslapis" ${pdf ? "" : "hidden"}>→</button><button id="ku" aria-label="Uždaryti">✕</button></div>`;
+const virsus = t => `<div class="virs"><button id="kp" aria-label="Ankstesnis puslapis" ${pdf || PSL ? "" : "hidden"}>←</button><b>${t}</b><button id="kt" aria-label="Kitas puslapis" ${pdf || PSL ? "" : "hidden"}>→</button><button id="ku" aria-label="Uždaryti">✕</button></div>`;
 function rysiai() {
   dlg.querySelector("#ku").onclick = () => dlg.close();
   dlg.querySelector("#kp").onclick = () => rodytiPsl(dabP - 1); dlg.querySelector("#kt").onclick = () => rodytiPsl(dabP + 1);
@@ -279,6 +314,15 @@ function prasyti(kl = "") {
 async function rodytiPsl(p) {
   dabP = Math.max(3, Math.min(146, p)); const mano = ++eile;
   if (!dlg.open) dlg.showModal();
+  if (PSL) {
+    dlg.innerHTML = virsus(psl(dabP)) + `<div class="turi"><p class="mute" id="kb">Atidaroma…</p><button class="lapas" aria-label="Padidinti arba sumažinti puslapį"><img alt="Knygos ${dabP} puslapis" src="${PSL}${dabP}.webp"></button></div>`;
+    rysiai(); dlg.scrollTo(0, 0);
+    const im = dlg.querySelector("img"), kb = dlg.querySelector("#kb"), lp = dlg.querySelector(".lapas");
+    im.onload = () => kb.textContent = "Paspausk puslapį, jei nori padidinti.";
+    im.onerror = () => { kb.textContent = "Šio puslapio parodyti nepavyko. Patikrink ryšį ir bandyk dar kartą."; lp.hidden = true; };
+    lp.onclick = () => lp.classList.toggle("dideli");
+    return;
+  }
   if (!pdf) {
     dlg.innerHTML = virsus("Tavo knyga") + `<div class="turi"><p>Atidaroma…</p></div>`; rysiai();
     try { const f = await idb("readonly", t => t.get("knyga")); if (f) await atverti(f); } catch (e) { pdf = null; }
@@ -297,3 +341,4 @@ async function rodytiPsl(p) {
   } catch (e) { if (mano === eile) dlg.querySelector("#kb").textContent = "Šio puslapio parodyti nepavyko."; }
 }
 marsrutas();
+prisijungti();
